@@ -1,5 +1,19 @@
 [
   {
+    "slug": "llm-deployment-playbook",
+    "title": "Why Your 70B Model Crashed at 10 Users: A Practical Playbook for Production LLM Serving",
+    "date": "2026-11-30",
+    "tags": [
+      "llm-serving",
+      "vllm",
+      "mlops",
+      "gpu-memory",
+      "quantization"
+    ],
+    "excerpt": "You bought four A100 GPUs, spun up Llama 3 70B, and watched it OOM the moment ten people opened a chat. Here is the story of GPU memory bottlenecks, the KV cache trap, and how vLLM turns a fragile prototype into a production system.",
+    "file": "posts/2026-11-30-llm-deployment-playbook.md"
+  },
+  {
     "slug": "semantic-organizer-v0.1",
     "title": "Semantic Organizer v0.1.0: Bringing Local AI and Vectorless GraphRAG to Your Filesystem",
     "date": "2026-08-23",

@@ -97,6 +97,7 @@ async function init() {
 
     renderRelated(post.slug, post.tags || [], posts);
   } catch (err) {
+    console.error('Failed to load blog post:', err);
     renderNotFound();
   }
 }
