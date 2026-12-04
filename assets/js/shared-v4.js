@@ -185,3 +185,24 @@ magneticBtns.forEach(btn => {
     btn.style.transform = '';
   });
 });
+
+// ---- Interactive Portfolio Pet ("Blobby") ----
+(function loadPortfolioPet() {
+  const sharedScript = document.currentScript || document.querySelector('script[src*="shared-v4.js"]');
+  if (!sharedScript || !sharedScript.src) return;
+  const assetBase = new URL('../../', sharedScript.src).href;
+
+  if (!document.querySelector('link[href*="css/pet.css"]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `${assetBase}css/pet.css`;
+    document.head.appendChild(link);
+  }
+
+  if (!document.querySelector('script[src*="assets/js/pet.js"]')) {
+    const script = document.createElement('script');
+    script.src = `${assetBase}assets/js/pet.js`;
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+})();

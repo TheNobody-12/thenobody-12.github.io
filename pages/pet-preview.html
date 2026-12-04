@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>16-Bit Pet Studio | Sarthak Kapaliya</title>
+  <style>
+    /* ======= THEME TOKENS (Editorial Light & Loki Dark) ======= */
+    :root {
+      --bg: #F9F7F7;
+      --bg-2: #DBE2EF;
+      --bg-3: #DBE2EF;
+      --surface: #FFFFFF;
+      --surface-2: #DBE2EF;
+      --border: #DBE2EF;
+      --border-light: rgba(219, 226, 239, 0.5);
+      --text: #112D4E;
+      --text-muted: rgba(17, 45, 78, 0.7);
+      --text-dim: rgba(17, 45, 78, 0.5);
+      --accent: #3F72AF;
+      --accent-2: #112D4E;
+      --accent-soft: rgba(63, 114, 175, 0.1);
+      --teal: #3F72AF;
+      --teal-soft: rgba(63, 114, 175, 0.1);
+      --radius: 8px;
+      --radius-sm: 4px;
+      --radius-lg: 12px;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --nav-h: 68px;
+      --max-w: 1120px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #2C3930;
+      --bg-2: #3F4F44;
+      --bg-3: #2C3930;
+      --surface: #3F4F44;
+      --surface-2: #2C3930;
+      --border: #A27B5C;
+      --border-light: rgba(162, 123, 92, 0.3);
+      --text: #DCD7C9;
+      --text-muted: rgba(220, 215, 201, 0.75);
+      --text-dim: rgba(220, 215, 201, 0.5);
+      --accent: #A27B5C;
+      --accent-2: #8c6a4e;
+      --accent-soft: rgba(162, 123, 92, 0.2);
+      --teal: #A27B5C;
+      --teal-soft: rgba(162, 123, 92, 0.15);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card-type {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 2px 9px;
+      border-radius: 100px;
+      border: 1px solid rgba(63, 114, 175, 0.22);
+      white-space: nowrap;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ======= GALLERY LAYOUT ======= */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-back {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 4px;
+    }
+
+    .preview-back:hover {
+      color: var(--text);
+      text-decoration-color: var(--accent);
+    }
+
+    .preview-title-sm {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .preview-hero {
+      padding: 52px 0 34px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .preview-hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .preview-hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 0.96rem;
+    }
+
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      padding: 20px 24px;
+      margin: 32px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-right: 4px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .ctrl-color-input {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      padding-bottom: 120px;
+    }
+
+    .avatar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+    }
+
+    .preview-stage {
+      height: 164px;
+      border-radius: var(--radius);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: visible;
+    }
+
+    .preview-stage .pet-entity {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      width: 112px;
+      height: 112px;
+      cursor: pointer;
+    }
+
+    .avatar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .avatar-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .avatar-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .use-pet-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .use-pet-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .avatar-card.is-selected .use-pet-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ======= INTERACTIVE PET & 16-BIT SPRITE STYLES ======= */
+    .pet-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      overflow: hidden;
+    }
+
+    .pet-entity {
+      position: fixed;
+      left: 0;
+      bottom: 16px;
+      width: 64px;
+      height: 64px;
+      pointer-events: auto;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transform-origin: center bottom;
+      will-change: transform;
+      --pet-color: var(--accent);
+    }
+
+    .pet-entity:active {
+      cursor: grabbing;
+    }
+
+    .pet-entity:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+
+    .pet-entity.is-hidden {
+      display: none;
+    }
+
+    .pet-hop-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-origin: center bottom;
+    }
+
+    .pet-entity.hopping .pet-hop-wrap {
+      animation: petHop 0.28s cubic-bezier(0.28, 0.84, 0.42, 1);
+    }
+
+    .pet-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      shape-rendering: crispEdges;
+    }
+
+    .pet-body-group {
+      transform-origin: 8px 14.5px;
+      transition: transform 0.22s ease;
+    }
+
+    .pet-entity[data-state="idle"] .pet-body-group {
+      animation: petBreathe 2.8s steps(2, end) infinite;
+    }
+
+    .pet-entity[data-state="on-the-run"] .pet-body-group {
+      transform: translateY(11px);
+    }
+
+    .pet-entity[data-state="on-the-run"].is-peeking .pet-body-group {
+      transform: translateY(5px);
+    }
+
+    .pet-entity[data-reaction="yap"] .pet-body-group {
+      transform-origin: 8px 11.5px;
+      transform: rotate(-82deg) translateY(1.5px);
+      animation: petYapJitter 0.2s steps(2, end) infinite alternate;
+    }
+
+    .pet-entity[data-reaction="button"] .pet-body-group,
+    .pet-entity[data-reaction="heart"] .pet-body-group,
+    .pet-entity[data-reaction="sing"] .pet-body-group {
+      animation: petCheer 0.4s steps(2, end) infinite alternate;
+    }
+
+    .pet-eyes-blink,
+    .pet-eyes-sleep,
+    .pet-eyes-dizzy,
+    .pet-eyes-worry,
+    .pet-mouth-happy,
+    .pet-mouth-yap,
+    .pet-mouth-worry,
+    .pet-mouth-flat,
+    .pet-prop {
+      display: none;
+    }
+
+    .pet-entity[data-state="sleep"] .pet-eyes-open,
+    .pet-entity[data-state="dizzy"] .pet-eyes-open,
+    .pet-entity[data-reaction="worry"] .pet-eyes-open {
+      display: none;
+    }
+
+    .pet-entity[data-state="sleep"] .pet-eyes-sleep { display: block; }
+    .pet-entity[data-state="dizzy"] .pet-eyes-dizzy { display: block; }
+
+    .pet-entity[data-state="dizzy"] .pet-dizzy-spin-l {
+      transform-origin: 5px 8px;
+      animation: petSpin 0.6s steps(4, end) infinite;
+    }
+
+    .pet-entity[data-state="dizzy"] .pet-dizzy-spin-r {
+      transform-origin: 11px 8px;
+      animation: petSpin 0.6s steps(4, end) infinite reverse;
+    }
+
+    .pet-entity[data-reaction="worry"] .pet-eyes-worry { display: block; }
+
+    .pet-entity[data-reaction="heart"] .pet-mouth-default,
+    .pet-entity[data-reaction="sing"] .pet-mouth-default,
+    .pet-entity[data-reaction="button"] .pet-mouth-default,
+    .pet-entity[data-reaction="yap"] .pet-mouth-default,
+    .pet-entity[data-reaction="worry"] .pet-mouth-default,
+    .pet-entity[data-reaction="speechless"] .pet-mouth-default,
+    .pet-entity[data-state="sleep"] .pet-mouth-default,
+    .pet-entity[data-state="dizzy"] .pet-mouth-default {
+      display: none;
+    }
+
+    .pet-entity[data-reaction="heart"] .pet-mouth-happy,
+    .pet-entity[data-reaction="sing"] .pet-mouth-happy,
+    .pet-entity[data-reaction="button"] .pet-mouth-happy { display: block; }
+    .pet-entity[data-reaction="yap"] .pet-mouth-yap { display: block; }
+    .pet-entity[data-reaction="worry"] .pet-mouth-worry,
+    .pet-entity[data-state="dizzy"] .pet-mouth-worry { display: block; }
+    .pet-entity[data-reaction="speechless"] .pet-mouth-flat,
+    .pet-entity[data-state="sleep"] .pet-mouth-flat { display: block; }
+
+    .pet-entity[data-state="sleep"] .pet-prop-sleep { display: block; }
+    .pet-entity[data-state="sleep"] .pet-sleep-bubble {
+      transform-origin: 14px 6px;
+      animation: petSleepBubble 2.2s ease-in-out infinite;
+    }
+    .pet-entity[data-reaction="button"] .pet-prop-button { display: block; }
+    .pet-entity[data-reaction="button"] .pet-red-btn-cap {
+      animation: petBtnPress 0.4s steps(2, end) infinite;
+    }
+    .pet-entity[data-reaction="heart"] .pet-prop-heart {
+      display: block;
+      animation: petFloatUp 1.2s ease-out infinite;
+    }
+    .pet-entity[data-reaction="cool"] .pet-prop-cool {
+      display: block;
+      animation: petPopIn 0.2s steps(3, end);
+    }
+    .pet-entity[data-reaction="yap"] .pet-prop-yap {
+      display: block;
+      animation: petFloatUp 0.65s steps(3, end) infinite;
+    }
+    .pet-entity[data-reaction="sing"] .pet-prop-sing {
+      display: block;
+      animation: petSingNote 1.1s ease-in-out infinite;
+    }
+    .pet-entity[data-reaction="speechless"] .pet-prop-speechless {
+      display: block;
+      animation: petPopIn 0.18s steps(2, end);
+    }
+    .pet-entity[data-reaction="worry"] .pet-prop-worry {
+      display: block;
+      animation: petSweat 0.9s steps(3, end) infinite;
+    }
+    .pet-entity[data-reaction="typing"] .pet-prop-typing { display: block; }
+
+    .pet-star-badge {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #fbbf24;
+      color: #78350f;
+      border: 2px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      animation: petStarPulse 1s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    .pet-star-badge[hidden] { display: none; }
+
+    .pet-portal {
+      position: fixed;
+      width: 68px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 72%);
+      box-shadow: 0 0 18px var(--accent-soft);
+      pointer-events: none;
+      z-index: 899;
+      animation: petPortalPulse 0.55s ease-out forwards;
+    }
+
+    .pet-summon-pill {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 910;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pet-summon-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pet-summon-pill[hidden] { display: none; }
+
+    .pet-menu {
+      position: fixed;
+      z-index: 960;
+      width: 244px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      pointer-events: auto;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+
+    .pet-menu[hidden] { display: none; }
+
+    .pet-menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 8px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .pet-menu-section-label {
+      padding: 4px 10px 4px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .pet-avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 2px 6px 4px;
+    }
+
+    .pet-avatar-chip {
+      padding: 5px 4px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .pet-avatar-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pet-avatar-chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pet-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.84rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pet-menu-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pet-menu-sep {
+      height: 1px;
+      background: var(--border-light);
+      margin: 5px 4px;
+    }
+
+    .pet-menu-row {
+      display: flex;
+      gap: 4px;
+      padding: 2px 6px;
+    }
+
+    .pet-menu-chip {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pet-menu-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pet-menu-chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .pet-color-section {
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pet-color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pet-swatch {
+      flex: 1;
+      padding: 5px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .pet-swatch.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pet-swatch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .pet-custom-color {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pet-color-native {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pet-color-hex {
+      flex: 1;
+      min-width: 0;
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .pet-color-apply {
+      height: 28px;
+      padding: 0 10px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .pet-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(17, 45, 78, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      pointer-events: auto;
+    }
+
+    .pet-modal-backdrop[hidden] { display: none; }
+
+    .pet-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+    }
+
+    .pet-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pet-modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .pet-modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .pet-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .pet-ach-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pet-ach-item {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .pet-ach-item.is-locked { opacity: 0.6; }
+    .pet-ach-icon { font-size: 1.15rem; text-align: center; }
+    .pet-ach-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+    .pet-ach-desc { font-size: 0.78rem; color: var(--text-muted); }
+    .pet-ach-status {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    /* Idle life: every pet blinks, plus one habit of its own */
+    .pet-entity:is([data-state="idle"], [data-state="walk"]) .pet-eyes-open {
+      animation: petEyesOpen 5s step-end var(--delay, 0s) infinite;
+    }
+    .pet-entity:is([data-state="idle"], [data-state="walk"]) .pet-eyes-blink {
+      display: block;
+      animation: petEyesShut 5s step-end var(--delay, 0s) infinite;
+    }
+    .pet-entity[data-state="idle"] [data-avatar="nobody"] .pet-body-group { animation: petFloat 2.4s steps(4, end) infinite alternate; }
+    .pet-entity[data-state="idle"] [data-avatar="blobby"] .pet-body-group { animation: petJiggle 1.8s steps(3, end) infinite; }
+    .pet-entity:is([data-state="idle"], [data-state="walk"]) .pet-tail { animation: petWag 1.6s step-end var(--delay, 0s) infinite; }
+    .pet-entity[data-reaction="heart"] .pet-tail { animation: petWag 0.3s step-end infinite; }
+    .pet-entity:not([data-state="sleep"]) .pet-antenna { animation: petAntenna 1.4s step-end infinite; }
+    .pet-entity[data-state="walk"] .pet-body-group { animation: petWalk 0.36s steps(2, end) infinite alternate; }
+    .pet-entity[data-state="walk"] [data-avatar="nobody"] .pet-body-group { animation: petFloat 0.9s steps(4, end) infinite alternate; }
+    .pet-entity.landing .pet-hop-wrap { animation: petLand 0.26s ease-out; }
+    .pet-entity[data-state="drag"] .pet-hop-wrap { transform: rotate(var(--tilt, 0deg)); transform-origin: center top; transition: transform 0.12s ease-out; }
+
+    @keyframes petEyesOpen { 0% { opacity: 1; } 94% { opacity: 0; } 97% { opacity: 1; } }
+    @keyframes petEyesShut { 0% { opacity: 0; } 94% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes petFloat { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+    @keyframes petJiggle { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.05, 0.93); } }
+    @keyframes petWag { 0% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+    @keyframes petAntenna { 0% { opacity: 1; } 70% { opacity: 0.35; } }
+    @keyframes petWalk { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-1px) rotate(4deg); } }
+    @keyframes petLand { 0% { transform: scale(1.18, 0.8); } 55% { transform: scale(0.94, 1.07); } 100% { transform: scale(1, 1); } }
+
+    @keyframes petBreathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.95); }
+    }
+    @keyframes petHop {
+      0% { transform: translateY(0) scaleY(0.92); }
+      45% { transform: translateY(-20px) scaleY(1.06); }
+      100% { transform: translateY(0) scaleY(1); }
+    }
+    @keyframes petSpin { to { transform: rotate(360deg); } }
+    @keyframes petSleepBubble {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 0.85; }
+      60% { transform: translate(1px, -1.8px) scale(1.05); opacity: 1; }
+      100% { transform: translate(2px, -3.2px) scale(0.5); opacity: 0; }
+    }
+    @keyframes petFloatUp {
+      0% { transform: translateY(1px); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-2.5px); opacity: 0; }
+    }
+    @keyframes petSingNote {
+      0% { transform: translate(0, 0.5px); opacity: 0.25; }
+      50% { transform: translate(0.8px, -1.5px); opacity: 1; }
+      100% { transform: translate(1.4px, -3px); opacity: 0; }
+    }
+    @keyframes petPopIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes petCheer {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-1px); }
+    }
+    @keyframes petYapJitter {
+      0% { transform: rotate(-82deg) translateY(1.5px); }
+      100% { transform: rotate(-76deg) translateY(1px); }
+    }
+    @keyframes petBtnPress {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(1px); }
+    }
+    @keyframes petSweat {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(1.8px); opacity: 0; }
+    }
+    @keyframes petStarPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.12); }
+    }
+    @keyframes petPortalPulse {
+      0% { transform: scale(0.4); opacity: 0.95; }
+      70% { transform: scale(1.15); opacity: 0.85; }
+      100% { transform: scale(0.2); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .preview-bar { padding: 0 20px; }
+      .preview-controls { padding: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pet-entity:is([data-state="idle"], [data-state="walk"]) .pet-eyes-blink { display: none; }
+      .pet-entity[data-state="idle"] .pet-body-group,
+      .pet-entity.hopping .pet-hop-wrap,
+      .pet-entity[data-state="dizzy"] .pet-dizzy-spin-l,
+      .pet-entity[data-state="dizzy"] .pet-dizzy-spin-r,
+      .pet-entity[data-state="sleep"] .pet-sleep-bubble,
+      .pet-entity[data-reaction] .pet-body-group,
+      .pet-entity[data-reaction] .pet-prop,
+      .pet-star-badge,
+      .pet-entity.landing .pet-hop-wrap,
+      .pet-entity .pet-eyes-open,
+      .pet-entity .pet-eyes-blink,
+      .pet-entity .pet-tail,
+      .pet-entity .pet-antenna,
+      .pet-entity [data-avatar] .pet-body-group {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-bar">
+    <a class="preview-back" href="../index.html">← Back to Portfolio</a>
+    <span class="preview-title-sm">16-Bit Pet Studio (Standalone)</span>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"></button>
+  </header>
+
+  <main id="main-content">
+    <section class="preview-hero">
+      <div class="container">
+        <p class="section-label">Lab · Single-File 16-Bit Pet Studio</p>
+        <h1>Choose Your<br /><em>Pixel Pet</em></h1>
+        <p>Everything in one standalone file: preview all 6 handcrafted 16×16 sprites, test reactions and colors, and interact with the live floating pet in the bottom-right corner (drag, flick, right-click, or use arrow keys + Enter).</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="preview-controls">
+          <div class="control-group" id="state-controls">
+            <span class="control-label">Reaction</span>
+            <button type="button" class="ctrl-btn is-active" data-mode="idle">Idle</button>
+            <button type="button" class="ctrl-btn" data-mode="heart">Heart</button>
+            <button type="button" class="ctrl-btn" data-mode="cool">Cool</button>
+            <button type="button" class="ctrl-btn" data-mode="sing">Sing</button>
+            <button type="button" class="ctrl-btn" data-mode="button">Button</button>
+            <button type="button" class="ctrl-btn" data-mode="yap">Yap</button>
+            <button type="button" class="ctrl-btn" data-mode="worry">Worry</button>
+            <button type="button" class="ctrl-btn" data-mode="speechless">Speechless</button>
+            <button type="button" class="ctrl-btn" data-mode="typing">Typing</button>
+            <button type="button" class="ctrl-btn" data-mode="sleep">Sleep</button>
+            <button type="button" class="ctrl-btn" data-mode="dizzy">Dizzy</button>
+          </div>
+
+          <div class="control-group" id="color-controls">
+            <span class="control-label">Accent</span>
+            <button type="button" class="ctrl-btn is-active" data-color="var(--accent)">Theme</button>
+            <button type="button" class="ctrl-btn" data-color="#007ACC">Blue</button>
+            <button type="button" class="ctrl-btn" data-color="#24B47E">Green</button>
+            <input type="color" id="custom-color-picker" class="ctrl-color-input" value="#3F72AF" aria-label="Pick custom accent color" />
+          </div>
+        </div>
+
+        <div class="preview-grid" id="avatar-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ======= 1. THEME TOGGLE ======= */
+    (function () {
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('theme') || 'light'; } catch (_) {}
+      document.documentElement.setAttribute('data-theme', savedTheme);
+
+      function updateButtonIcon(btn, theme) {
+        if (theme === 'dark') {
+          btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+          btn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+          btn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      updateButtonIcon(btn, savedTheme);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (_) {}
+        updateButtonIcon(btn, next);
+      });
+    })();
+
+    /* ======= 2. 16-BIT PIXEL SPRITES & INTERACTIVE FLOATING PET ENGINE ======= */
+    (function () {
+      const STORAGE_KEY = 'sk_portfolio_pet_v1';
+      const PET_SIZE = 64;
+      const FLOOR_OFFSET = 16;
+      const IDLE_SLEEP_MS = 20000;
+      const REACTIONS = ['button', 'heart', 'cool', 'yap', 'sing', 'speechless', 'worry'];
+      const COLORS = { theme: null, blue: '#007ACC', green: '#24B47E' };
+
+      const AVATARS = {
+        neko: {
+          id: 'neko',
+          name: 'Neko',
+          fullName: 'Neko (Tuxedo Cat)',
+          badge: 'Cozy',
+          desc: 'Crisp 16-bit tuxedo cat with pink ears, white paws, and a theme-tinted collar.',
+          palette: { K: '#181825', D: '#27272a', M: '#3f3f46', W: '#f8fafc', P: '#f472b6', T: 'var(--pet-color)', S: 'rgba(15, 23, 42, 0.18)' },
+          rows: [
+            '................',
+            '..KK........KK..',
+            '.KPKK......KKPK.',
+            '.KPDKKKKKKKKDPK.',
+            '.KDDDDMMMMDDDDK.',
+            'KDDDDDDDDDDDDDDK',
+            'KDDDDDDDDDDDDDDK',
+            'KDDDDDDDDDDDDDDK',
+            'KDDDDDDDDDDDDDDK',
+            'KDDDDWWPPWWDDDDK',
+            '.KDDDWWWWWWDDDK.',
+            '.KTTTTWWWWTTTTKK',
+            '..KDDDWWWWDDDKDK',
+            '..KDDDDWWDDDDKK.',
+            '..KWWKDDDDKWWK..',
+            '...SSSSSSSSSS...',
+          ],
+        },
+        mochi: {
+          id: 'mochi',
+          name: 'Mochi',
+          fullName: 'Mochi (Shiba Inu)',
+          badge: 'Playful',
+          desc: 'Golden Shiba Inu with creamy cheeks, rosy blush, and a curled pixel tail.',
+          palette: { K: '#181825', O: '#e09145', H: '#f3b26b', D: '#c26a27', C: '#fef3c7', B: '#fda4af', N: '#181825', T: 'var(--pet-color)', S: 'rgba(15, 23, 42, 0.18)' },
+          rows: [
+            '................',
+            '..KK........KK..',
+            '.KCKK......KKCK.',
+            '.KCDKKKKKKKKDCK.',
+            '.KOOOOOHHOOOOOK.',
+            'KOOOOOCCCCOOOOOK',
+            'KOOOCCOOOOCCOOOK',
+            'KOOOOOOOOOOOOOOK',
+            'KOOOOOOOOOOOOOOK',
+            'KOOBCCCNNNCCBOOK',
+            '.KOCCCCCCCCCCOK.',
+            '.KTTTTCCCCTTTTKK',
+            '..KDDCCCCCCDDKOK',
+            '..KDDDCCCCDDDKK.',
+            '..KCCKDDDDKCCK..',
+            '...SSSSSSSSSS...',
+          ],
+        },
+        bit: {
+          id: 'bit',
+          name: 'Bit',
+          fullName: 'Bit (Retro AI Bot)',
+          badge: 'AI / Eng',
+          desc: '16-bit AI bot with a glowing antenna, dark CRT visor, and mint status LEDs.',
+          palette: { K: '#181825', A: 'var(--pet-color)', G: '#94a3b8', B: '#64748b', D: '#475569', V: '#0f172a', E: '#34d399', S: 'rgba(15, 23, 42, 0.18)' },
+          rows: [
+            '.......AA.......',
+            '.......KK.......',
+            '...KKKKKKKKKK...',
+            '..KGGGGGGGGGGK..',
+            '..KBBBBBBBBBBK..',
+            '.KBBVVVVVVVVBBK.',
+            'KDBBVVVVVVVVBBDK',
+            'KDBBVVVVVVVVBBDK',
+            'KDBBVVVVVVVVBBDK',
+            'KDBBVVVVVVVVBBDK',
+            '.KBBVVVVVVVVBBK.',
+            '..KDDDDDDDDDDK..',
+            '..KDAAEEEEAADK..',
+            '..KDDDDDDDDDDK..',
+            '...KKK....KKK...',
+            '...SSSSSSSSSS...',
+          ],
+        },
+        nobody: {
+          id: 'nobody',
+          name: 'Nobody',
+          fullName: 'Nobody (Pixel Ghost)',
+          badge: 'TheNobody-12',
+          desc: 'Floating ice-blue pixel ghost with rosy cheeks—a nod to your GitHub handle.',
+          palette: { K: '#1e293b', H: '#eff6ff', W: '#dbeafe', L: '#93c5fd', P: '#f472b6', T: 'var(--pet-color)', S: 'rgba(15, 23, 42, 0.14)' },
+          rows: [
+            '................',
+            '.....KKKKKK.....',
+            '...KKHHHHHHKK...',
+            '..KHHHHHHHHHHK..',
+            '..KHHWWWWWWWHK..',
+            '.KWWWWWWWWWWWWK.',
+            '.KWWWWWWWWWWWWK.',
+            '.KWWWWWWWWWWWWK.',
+            '.KWWWWWWWWWWWWK.',
+            '.KWPWWWWWWWWPWK.',
+            '.KWWWWTTTTWWWWK.',
+            '.KWWLLLLLLLLWWK.',
+            '.KWLKWWKKWWKLWK.',
+            '.KK..KK..KK..KK.',
+            '................',
+            '...SSSSSSSSSS...',
+          ],
+        },
+        pabu: {
+          id: 'pabu',
+          name: 'Pabu',
+          fullName: 'Pabu (Red Panda)',
+          badge: 'Loki Vibe',
+          desc: 'Russet red panda with cream brows, chocolate paws, and a banded tail.',
+          palette: { K: '#181825', R: '#c85a32', D: '#9a3412', C: '#fef3c7', B: '#3b1f16', N: '#181825', T: 'var(--pet-color)', S: 'rgba(15, 23, 42, 0.18)' },
+          rows: [
+            '................',
+            '..KK........KK..',
+            '.KCKK......KKCK.',
+            '.KCRKKKKKKKKRCK.',
+            '.KRRRRRRRRRRRRK.',
+            'KRRRRRRRRRRRRRRK',
+            'KRRCCRRRRRRCCRRK',
+            'KRRRRRDRRDRRRRRK',
+            'KRRRRRDRRDRRRRRK',
+            'KRRCCCCNNCCCCRRK',
+            '.KDRCCCCCCCCRDK.',
+            '.KTTTBBBBBBTTTKK',
+            '..KBBBBBBBBBBKRK',
+            '..KBBBBBBBBBBKBK',
+            '..KBBKDDDDKBBKK.',
+            '...SSSSSSSSSS...',
+          ],
+        },
+        blobby: {
+          id: 'blobby',
+          name: 'Blobby',
+          fullName: 'Blobby (16-bit Slime)',
+          badge: 'Classic',
+          desc: 'Tamagotchi-style pixel slime wearing your active theme or custom coat color.',
+          palette: { K: '#181825', A: 'var(--pet-color)', H: '#ffffff', P: '#f472b6', S: 'rgba(15, 23, 42, 0.18)' },
+          rows: [
+            '................',
+            '................',
+            '.....KKKKKK.....',
+            '...KKAAAAAAKK...',
+            '..KAAHHAAAAAAK..',
+            '..KAHAAAAAAAAK..',
+            '.KAAAAAAAAAAAAK.',
+            '.KAAAAAAAAAAAAK.',
+            '.KAAAAAAAAAAAAK.',
+            '.KAAPAAAAAAPAAK.',
+            '.KAAAAAAAAAAAAK.',
+            '.KAAAAAAAAAAAAK.',
+            '..KAAAAAAAAAAK..',
+            '..KAAAAAAAAAAK..',
+            '...KKK....KKK...',
+            '...SSSSSSSSSS...',
+          ],
+        },
+      };
+
+      const AVATAR_ORDER = ['bit', 'neko', 'mochi', 'nobody', 'pabu', 'blobby'];
+
+      function renderPixelGrid(rows, palette, keep = () => true) {
+        let out = '';
+        for (let y = 0; y < rows.length; y++) {
+          const row = rows[y];
+          for (let x = 0; x < row.length; x++) {
+            const ch = row[x];
+            if (ch === '.' || !palette[ch] || !keep(x, y)) continue;
+            let w = 1;
+            while (x + w < row.length && row[x + w] === ch && keep(x + w, y)) w++;
+            const opacity = ch === 'H' && palette.A ? ' opacity="0.48"' : '';
+            out += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${palette[ch]}"${opacity} />`;
+            x += w - 1;
+          }
+        }
+        return out;
+      }
+
+      function renderAvatarSvg(avatarId) {
+        const av = AVATARS[avatarId] || AVATARS.bit;
+        const shadowRows = [av.rows[15]];
+        const bodyRows = av.rows.slice(0, 15);
+        const isBit = av.id === 'bit';
+        const pupilColor = isBit ? '#34d399' : '#181825';
+        const darkFace = isBit || av.id === 'neko';
+        const ink = isBit ? '#34d399' : '#181825';          // mouth
+        const lid = isBit ? '#34d399' : (av.id === 'neko' ? '#d4d4d8' : '#181825'); // closed eyes, brows
+        const mouthInk = av.id === 'neko' ? '#181825' : ink; // Neko's muzzle is white
+        // Pixels that move on their own (tail tip, antenna light)
+        const isTail = (x, y) => ['neko', 'mochi', 'pabu'].includes(av.id) && x >= 14 && y >= 11;
+        const isAntenna = (x, y) => isBit && y === 0;
+        const eyeBg = isBit ? '#0f172a' : '#ffffff';
+
+        return `
+          <svg class="pet-svg" data-avatar="${av.id}" style="--delay:-${(Math.random() * 5).toFixed(2)}s" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            ${renderPixelGrid(shadowRows, av.palette).replace(/y="0"/g, 'y="15"')}
+            <g class="pet-body-group">
+              ${renderPixelGrid(bodyRows, av.palette, (x, y) => !isTail(x, y) && !isAntenna(x, y))}
+              <g class="pet-tail">${renderPixelGrid(bodyRows, av.palette, isTail)}</g>
+              <g class="pet-antenna">${renderPixelGrid(bodyRows, av.palette, isAntenna)}</g>
+              <g class="pet-eyes-open">
+                <rect x="4" y="7" width="2" height="2" fill="${eyeBg}" />
+                <rect x="10" y="7" width="2" height="2" fill="${eyeBg}" />
+                <rect class="pet-pupil-left" x="4.5" y="7.5" width="1" height="1" fill="${pupilColor}" />
+                <rect class="pet-pupil-right" x="10.5" y="7.5" width="1" height="1" fill="${pupilColor}" />
+              </g>
+              <g class="pet-eyes-blink">
+                <rect x="4" y="8" width="2" height="1" fill="${lid}" />
+                <rect x="10" y="8" width="2" height="1" fill="${lid}" />
+              </g>
+              <g class="pet-eyes-sleep">
+                <rect x="4" y="8" width="2" height="1" fill="${lid}" />
+                <rect x="10" y="8" width="2" height="1" fill="${lid}" />
+              </g>
+              <g class="pet-eyes-dizzy">
+                <g class="pet-dizzy-spin-l">
+                  <rect x="4" y="7" width="2" height="2" fill="${eyeBg}" />
+                  <rect x="4" y="7" width="1" height="1" fill="${pupilColor}" />
+                  <rect x="5" y="8" width="1" height="1" fill="${pupilColor}" />
+                </g>
+                <g class="pet-dizzy-spin-r">
+                  <rect x="10" y="7" width="2" height="2" fill="${eyeBg}" />
+                  <rect x="11" y="7" width="1" height="1" fill="${pupilColor}" />
+                  <rect x="10" y="8" width="1" height="1" fill="${pupilColor}" />
+                </g>
+              </g>
+              <g class="pet-eyes-worry">
+                <rect x="4" y="7" width="2" height="2" fill="${eyeBg}" />
+                <rect x="10" y="7" width="2" height="2" fill="${eyeBg}" />
+                <rect x="4" y="8" width="1" height="1" fill="${pupilColor}" />
+                <rect x="11" y="8" width="1" height="1" fill="${pupilColor}" />
+                <rect x="3" y="6" width="2" height="1" fill="${lid}" />
+                <rect x="11" y="6" width="2" height="1" fill="${lid}" />
+              </g>
+              <g class="pet-mouth-default">
+                <rect x="7" y="10" width="2" height="1" fill="${mouthInk}" opacity="0.65" />
+              </g>
+              <g class="pet-mouth-happy">
+                <rect x="6" y="10" width="4" height="1" fill="${mouthInk}" />
+                <rect x="7" y="11" width="2" height="1" fill="#f43f5e" />
+              </g>
+              <g class="pet-mouth-yap">
+                <rect x="7" y="10" width="2" height="2" fill="${mouthInk}" />
+              </g>
+              <g class="pet-mouth-worry">
+                <rect x="6" y="10" width="1" height="1" fill="${mouthInk}" />
+                <rect x="7" y="11" width="2" height="1" fill="${mouthInk}" />
+                <rect x="9" y="10" width="1" height="1" fill="${mouthInk}" />
+              </g>
+              <g class="pet-mouth-flat">
+                <rect x="6" y="10" width="4" height="1" fill="${mouthInk}" />
+              </g>
+              <g class="pet-prop pet-prop-cool">
+                ${darkFace ? '<rect x="3" y="6" width="4" height="1" fill="#e4e4e7" /><rect x="9" y="6" width="4" height="1" fill="#e4e4e7" />' : ''}
+                <rect x="3" y="7" width="4" height="2" fill="#09090b" />
+                <rect x="7" y="7" width="2" height="1" fill="#09090b" />
+                <rect x="9" y="7" width="4" height="2" fill="#09090b" />
+                <rect x="4" y="7" width="1" height="1" fill="#ffffff" opacity="0.6" />
+                <rect x="10" y="7" width="1" height="1" fill="#ffffff" opacity="0.6" />
+              </g>
+              <g class="pet-prop pet-prop-button">
+                <rect x="12" y="12" width="4" height="2" fill="#475569" />
+                <rect class="pet-red-btn-cap" x="13" y="11" width="2" height="1" fill="#ef4444" />
+              </g>
+              <g class="pet-prop pet-prop-typing">
+                <rect x="4" y="11" width="8" height="4" fill="#0f172a" />
+                <rect x="5" y="12" width="3" height="1" fill="#38bdf8" />
+                <rect x="5" y="13" width="5" height="1" fill="#34d399" />
+              </g>
+              <g class="pet-prop pet-prop-worry">
+                <rect x="14" y="4" width="1" height="2" fill="#60a5fa" />
+                <rect x="13" y="5" width="2" height="1" fill="#60a5fa" />
+              </g>
+            </g>
+            <g class="pet-prop pet-prop-sleep">
+              <g class="pet-sleep-bubble">
+                <path d="M15 3h2v1h1v2h-1v1h-2V6h-1V4h1z" fill="#bfdbfe" stroke="#3b82f6" stroke-width="0.35" />
+                <rect x="15" y="4" width="1" height="1" fill="#ffffff" />
+              </g>
+              <rect x="13" y="-1" width="2" height="1" fill="var(--accent)" />
+              <rect x="14" y="0" width="1" height="1" fill="var(--accent)" />
+              <rect x="13" y="1" width="2" height="1" fill="var(--accent)" />
+            </g>
+            <g class="pet-prop pet-prop-heart">
+              <rect x="5" y="-2" width="2" height="1" fill="#ef4444" />
+              <rect x="9" y="-2" width="2" height="1" fill="#ef4444" />
+              <rect x="4" y="-1" width="8" height="1" fill="#ef4444" />
+              <rect x="5" y="0" width="6" height="1" fill="#ef4444" />
+              <rect x="6" y="1" width="4" height="1" fill="#ef4444" />
+              <rect x="7" y="2" width="2" height="1" fill="#ef4444" />
+            </g>
+            <g class="pet-prop pet-prop-sing">
+              <rect x="12" y="-2" width="3" height="1" fill="var(--accent)" />
+              <rect x="12" y="-1" width="1" height="3" fill="var(--accent)" />
+              <rect x="14" y="-1" width="1" height="2" fill="var(--accent)" />
+              <rect x="11" y="1" width="2" height="1" fill="var(--accent)" />
+              <rect x="13" y="0" width="2" height="1" fill="var(--accent)" />
+            </g>
+            <g class="pet-prop pet-prop-speechless">
+              <rect x="10" y="-3" width="7" height="3" fill="var(--surface)" stroke="var(--text)" stroke-width="0.35" />
+              <rect x="11" y="-2" width="1" height="1" fill="var(--text)" />
+              <rect x="13" y="-2" width="1" height="1" fill="var(--text)" />
+              <rect x="15" y="-2" width="1" height="1" fill="var(--text)" />
+            </g>
+            <g class="pet-prop pet-prop-yap">
+              <rect x="13" y="2" width="2" height="1" fill="var(--accent)" />
+              <rect x="14" y="4" width="2" height="1" fill="var(--accent)" />
+              <rect x="13" y="6" width="2" height="1" fill="var(--accent)" />
+            </g>
+          </svg>
+        `;
+      }
+
+      const ACHIEVEMENTS = [
+        { id: 'first_boop', icon: '✨', name: 'Hello, World!', desc: 'Interact with your pet for the first time.' },
+        { id: 'dizzy', icon: '💫', name: 'Spin Cycle', desc: 'Make your pet dizzy by shaking the cursor or arrow keys.' },
+        { id: 'flyer', icon: '🚀', name: 'Frequent Flyer', desc: 'Flick or Shift-throw your pet across the screen.' },
+        { id: 'portal', icon: '🌀', name: 'Portal Hopper', desc: 'Drop or fling your pet past an edge to trigger a portal.' },
+        { id: 'on_the_run', icon: '🕵️', name: 'Hide & Seek', desc: 'Send your pet on the run from the context menu.' },
+        { id: 'customizer', icon: '🎨', name: 'Personal Stylist', desc: 'Switch avatar, resize, or apply a custom color.' },
+      ];
+
+      const defaultState = { avatar: 'bit', scale: 1, colorMode: 'theme', customColor: '#3F72AF', onTheRun: false, hidden: false, achievements: [] };
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+      const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const p = JSON.parse(raw);
+          return {
+            avatar: AVATARS[p.avatar] ? p.avatar : 'bit',
+            scale: clamp(Number(p.scale) || 1, 0.4, 2.4),
+            colorMode: ['theme', 'blue', 'green', 'custom'].includes(p.colorMode) ? p.colorMode : 'theme',
+            customColor: /^#[0-9a-fA-F]{6}$/.test(p.customColor || '') ? p.customColor : '#3F72AF',
+            onTheRun: Boolean(p.onTheRun),
+            hidden: Boolean(p.hidden),
+            achievements: Array.isArray(p.achievements) ? p.achievements : [],
+          };
+        } catch (_) {
+          return { ...defaultState };
+        }
+      }
+
+      let prefs = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); } catch (_) {}
+      }
+
+      // Build floating stage
+      const stage = document.createElement('div');
+      stage.className = 'pet-stage';
+
+      const petEl = document.createElement('div');
+      petEl.className = 'pet-entity';
+      petEl.setAttribute('role', 'button');
+      petEl.setAttribute('tabindex', '0');
+      petEl.setAttribute('aria-label', 'Interactive pixel pet. Press Enter to interact, arrow keys to move, or right-click for options.');
+      petEl.dataset.state = prefs.onTheRun ? 'on-the-run' : 'idle';
+
+      const hopWrap = document.createElement('div');
+      hopWrap.className = 'pet-hop-wrap';
+
+      const starBadge = document.createElement('button');
+      starBadge.type = 'button';
+      starBadge.className = 'pet-star-badge';
+      starBadge.setAttribute('aria-label', 'New achievement unlocked! Open achievements');
+      starBadge.title = 'Achievement unlocked! Click to view';
+      starBadge.hidden = true;
+      starBadge.textContent = '★';
+
+      const spriteMount = document.createElement('div');
+      spriteMount.style.width = '100%';
+      spriteMount.style.height = '100%';
+
+      hopWrap.appendChild(starBadge);
+      hopWrap.appendChild(spriteMount);
+      petEl.appendChild(hopWrap);
+      stage.appendChild(petEl);
+
+      const summonPill = document.createElement('button');
+      summonPill.type = 'button';
+      summonPill.className = 'pet-summon-pill';
+      summonPill.hidden = true;
+
+      const menuEl = document.createElement('div');
+      menuEl.className = 'pet-menu';
+      menuEl.setAttribute('role', 'menu');
+      menuEl.hidden = true;
+
+      const modalBackdrop = document.createElement('div');
+      modalBackdrop.className = 'pet-modal-backdrop';
+      modalBackdrop.hidden = true;
+
+      document.body.appendChild(stage);
+      document.body.appendChild(summonPill);
+      document.body.appendChild(menuEl);
+      document.body.appendChild(modalBackdrop);
+
+      let pupilL = null;
+      let pupilR = null;
+
+      function renderPetSprite() {
+        spriteMount.innerHTML = renderAvatarSvg(prefs.avatar);
+        pupilL = spriteMount.querySelector('.pet-pupil-left');
+        pupilR = spriteMount.querySelector('.pet-pupil-right');
+      }
+
+      renderPetSprite();
+
+      let x = clamp(window.innerWidth - 110, 16, Math.max(16, window.innerWidth - PET_SIZE - 16));
+      let y = 0, vx = 0, vy = 0;
+      let isDragging = false, dragOffsetX = 0, dragOffsetY = 0, dragStartClientX = 0, dragStartClientY = 0, dragMoved = false;
+      let lastPointerSamples = [], physicsRaf = null, reactionTimer = null, idleTimer = null, starTimer = null, peekTimer = null, lastReaction = '';
+      let lastSide = 0, flipTimestamps = [], lastKeyDir = '', keyFlipTimestamps = [];
+
+      function applyColor() {
+        if (prefs.colorMode === 'blue') petEl.style.setProperty('--pet-color', COLORS.blue);
+        else if (prefs.colorMode === 'green') petEl.style.setProperty('--pet-color', COLORS.green);
+        else if (prefs.colorMode === 'custom') petEl.style.setProperty('--pet-color', prefs.customColor);
+        else petEl.style.setProperty('--pet-color', 'var(--accent)');
+      }
+
+      // The sprite scales around its bottom centre, so the walls shift with size
+      const minXPos = () => 8 + (PET_SIZE * (prefs.scale - 1)) / 2;
+      const maxXPos = () => Math.max(minXPos(), window.innerWidth - (PET_SIZE * (prefs.scale + 1)) / 2 - 8);
+
+      function applyTransform() {
+        if (!isDragging && !physicsRaf) x = clamp(x, minXPos(), maxXPos());
+        petEl.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(-y)}px, 0) scale(${prefs.scale})`;
+      }
+
+      function syncVisibility() {
+        const avName = (AVATARS[prefs.avatar] || AVATARS.bit).name;
+        petEl.classList.toggle('is-hidden', prefs.hidden);
+        if (prefs.hidden) {
+          summonPill.hidden = false;
+          summonPill.innerHTML = `<span>🐾</span><span>Show ${avName}</span>`;
+        } else if (prefs.onTheRun) {
+          summonPill.hidden = false;
+          summonPill.innerHTML = `<span>🕵️</span><span>Call ${avName} Back</span>`;
+        } else {
+          summonPill.hidden = true;
+        }
+      }
+
+      const avatarListeners = [];
+      function setAvatar(id) {
+        if (!AVATARS[id]) return;
+        prefs.avatar = id;
+        prefs.hidden = false;
+        saveState();
+        renderPetSprite();
+        syncVisibility();
+        avatarListeners.forEach((fn) => fn(id));
+      }
+
+      function unlockAchievement(id) {
+        if (prefs.achievements.includes(id)) return;
+        prefs.achievements.push(id);
+        saveState();
+        starBadge.hidden = false;
+        clearTimeout(starTimer);
+        starTimer = setTimeout(() => { starBadge.hidden = true; }, 10000);
+      }
+
+      function openAchievementsModal() {
+        closeMenu();
+        starBadge.hidden = true;
+        const count = prefs.achievements.length;
+        const avName = (AVATARS[prefs.avatar] || AVATARS.bit).name;
+        modalBackdrop.innerHTML = `
+          <div class="pet-modal" role="dialog" aria-modal="true" aria-labelledby="pet-ach-title">
+            <div class="pet-modal-head">
+              <div>
+                <p class="pet-modal-kicker">Portfolio Pet · ${count}/${ACHIEVEMENTS.length} Unlocked</p>
+                <h2 class="pet-modal-title" id="pet-ach-title">${avName} Achievements</h2>
+              </div>
+              <button type="button" class="pet-modal-close" aria-label="Close achievements">×</button>
+            </div>
+            <div class="pet-ach-list">
+              ${ACHIEVEMENTS.map((a) => {
+                const unlocked = prefs.achievements.includes(a.id);
+                return `<div class="pet-ach-item ${unlocked ? '' : 'is-locked'}"><div class="pet-ach-icon">${a.icon}</div><div><div class="pet-ach-name">${a.name}</div><div class="pet-ach-desc">${a.desc}</div></div><span class="pet-ach-status">${unlocked ? 'Unlocked' : 'Locked'}</span></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        modalBackdrop.hidden = false;
+        const closeBtn = modalBackdrop.querySelector('.pet-modal-close');
+        closeBtn.addEventListener('click', closeAchievementsModal);
+        closeBtn.focus();
+      }
+
+      function closeAchievementsModal() { modalBackdrop.hidden = true; }
+      modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeAchievementsModal(); });
+      starBadge.addEventListener('click', (e) => { e.stopPropagation(); openAchievementsModal(); });
+
+      function clearReaction() {
+        clearTimeout(reactionTimer);
+        delete petEl.dataset.reaction;
+        if (petEl.dataset.state === 'reacting' || petEl.dataset.state === 'dizzy') {
+          petEl.dataset.state = prefs.onTheRun ? 'on-the-run' : 'idle';
+        }
+      }
+
+      function triggerReaction(name, duration = 2200) {
+        if (prefs.hidden || prefs.onTheRun) return;
+        clearTimeout(reactionTimer);
+        petEl.dataset.state = 'reacting';
+        petEl.dataset.reaction = name;
+        reactionTimer = setTimeout(clearReaction, duration);
+      }
+
+      function triggerRandomReaction() {
+        if (!starBadge.hidden) { openAchievementsModal(); return; }
+        const choices = REACTIONS.filter((r) => r !== lastReaction);
+        const pick = choices[Math.floor(Math.random() * choices.length)];
+        lastReaction = pick;
+        unlockAchievement('first_boop');
+        triggerReaction(pick, 2400);
+      }
+
+      function triggerDizzy() {
+        if (prefs.hidden || prefs.onTheRun || petEl.dataset.state === 'dizzy') return;
+        clearTimeout(reactionTimer);
+        delete petEl.dataset.reaction;
+        petEl.dataset.state = 'dizzy';
+        unlockAchievement('dizzy');
+        reactionTimer = setTimeout(() => {
+          if (petEl.dataset.state === 'dizzy') petEl.dataset.state = prefs.onTheRun ? 'on-the-run' : 'idle';
+        }, 2600);
+      }
+
+      function resetIdleTimer() {
+        clearTimeout(idleTimer);
+        if (petEl.dataset.state === 'sleep') {
+          petEl.dataset.state = prefs.onTheRun ? 'on-the-run' : 'idle';
+          if (!reducedMotion()) replay(petEl, 'hopping');
+        }
+        if (prefs.hidden || prefs.onTheRun) return;
+        idleTimer = setTimeout(() => {
+          stopWalk();
+          if (!isDragging && !physicsRaf && !petEl.dataset.reaction && petEl.dataset.state === 'idle') {
+            petEl.dataset.state = 'sleep';
+          }
+        }, IDLE_SLEEP_MS);
+      }
+
+      ['pointerdown', 'keydown', 'scroll'].forEach((evt) => window.addEventListener(evt, resetIdleTimer, { passive: true }));
+
+      function schedulePeek() {
+        clearTimeout(peekTimer);
+        if (!prefs.onTheRun || prefs.hidden) return;
+        peekTimer = setTimeout(() => {
+          if (!prefs.onTheRun || prefs.hidden) return;
+          const maxX = Math.max(20, window.innerWidth - PET_SIZE * prefs.scale - 20);
+          x = 20 + Math.random() * (maxX - 20);
+          applyTransform();
+          petEl.classList.add('is-peeking');
+          setTimeout(() => {
+            petEl.classList.remove('is-peeking');
+            schedulePeek();
+          }, 2400);
+        }, 8000 + Math.random() * 8000);
+      }
+
+      function setOnTheRun(active) {
+        prefs.onTheRun = active;
+        saveState();
+        clearReaction();
+        petEl.classList.remove('is-peeking');
+        if (active) {
+          petEl.dataset.state = 'on-the-run';
+          unlockAchievement('on_the_run');
+          schedulePeek();
+        } else {
+          clearTimeout(peekTimer);
+          petEl.dataset.state = 'idle';
+          y = 0;
+          applyTransform();
+          resetIdleTimer();
+        }
+        syncVisibility();
+      }
+
+      summonPill.addEventListener('click', () => {
+        if (prefs.hidden) { prefs.hidden = false; saveState(); syncVisibility(); }
+        if (prefs.onTheRun) setOnTheRun(false);
+        triggerReaction('heart', 1800);
+        resetIdleTimer();
+      });
+
+      function spawnPortal(px, pyTop) {
+        const portal = document.createElement('div');
+        portal.className = 'pet-portal';
+        portal.style.left = `${Math.round(px)}px`;
+        portal.style.top = `${Math.round(pyTop)}px`;
+        stage.appendChild(portal);
+        setTimeout(() => portal.remove(), 600);
+      }
+
+      function runPortalRespawn() {
+        if (physicsRaf) { cancelAnimationFrame(physicsRaf); physicsRaf = null; }
+        unlockAchievement('portal');
+        const clampedX = clamp(x, 24, Math.max(24, window.innerWidth - PET_SIZE * prefs.scale - 24));
+        spawnPortal(clampedX, window.innerHeight - 28);
+        petEl.style.opacity = '0';
+        setTimeout(() => {
+          x = clampedX;
+          y = Math.max(220, window.innerHeight - 110);
+          vx = 0;
+          vy = -2;
+          spawnPortal(clampedX, 18);
+          petEl.style.opacity = '1';
+          applyTransform();
+          startPhysics();
+        }, 320);
+      }
+
+      function replay(el, cls) {
+        el.classList.remove('hopping', 'landing');
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+      function squash() { if (!reducedMotion()) replay(petEl, 'landing'); }
+
+      // Now and then an idle pet strolls a short way along the floor
+      let walkRaf = null, walkTimer = null;
+      function stopWalk() {
+        cancelAnimationFrame(walkRaf); walkRaf = null;
+        if (petEl.dataset.state === 'walk') petEl.dataset.state = 'idle';
+      }
+      function startWalk() {
+        const busy = prefs.hidden || prefs.onTheRun || isDragging || physicsRaf || y > 0 || reducedMotion() ||
+          petEl.dataset.state !== 'idle' || !menuEl.hidden || !modalBackdrop.hidden || petEl.matches(':hover, :focus-visible');
+        if (busy) return;
+        const target = clamp(x + (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 160), minXPos(), maxXPos());
+        petEl.dataset.state = 'walk';
+        let last = performance.now();
+        function step(now) {
+          if (petEl.dataset.state !== 'walk') { walkRaf = null; return; }
+          const move = Math.min(50, now - last) * 0.045; // ~45px per second
+          last = now;
+          if (Math.abs(target - x) <= move) { x = target; applyTransform(); stopWalk(); return; }
+          x += Math.sign(target - x) * move;
+          applyTransform();
+          walkRaf = requestAnimationFrame(step);
+        }
+        walkRaf = requestAnimationFrame(step);
+      }
+      function scheduleWalk() {
+        clearTimeout(walkTimer);
+        walkTimer = setTimeout(() => { startWalk(); scheduleWalk(); }, 4000 + Math.random() * 5000);
+      }
+      petEl.addEventListener('pointerenter', stopWalk);
+
+      function startPhysics() {
+        stopWalk();
+        if (physicsRaf) cancelAnimationFrame(physicsRaf);
+        if (reducedMotion()) { y = 0; vx = 0; vy = 0; applyTransform(); return; }
+        function step() {
+          vy -= 0.65;
+          x += vx;
+          y += vy;
+          const minX = minXPos(), maxX = maxXPos();
+          if (x < minX - 36 || x > maxX + 36 || y < -24) { runPortalRespawn(); return; }
+          if (x <= minX) { x = minX; vx = Math.abs(vx) * 0.65; }
+          else if (x >= maxX) { x = maxX; vx = -Math.abs(vx) * 0.65; }
+          const maxY = Math.max(60, window.innerHeight - PET_SIZE * prefs.scale - FLOOR_OFFSET - 8);
+          if (y > maxY) { y = maxY; vy = -Math.abs(vy) * 0.4; }
+          if (y <= 0 && vy < 0) {
+            y = 0;
+            if (Math.abs(vy) > 4.5) { squash(); vy = Math.abs(vy) * 0.35; vx *= 0.8; }
+            else {
+              vy = 0; vx *= 0.82;
+              if (Math.abs(vx) < 0.35) { vx = 0; applyTransform(); physicsRaf = null; resetIdleTimer(); return; }
+            }
+          } else {
+            vx *= 0.992;
+          }
+          applyTransform();
+          physicsRaf = requestAnimationFrame(step);
+        }
+        physicsRaf = requestAnimationFrame(step);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        resetIdleTimer();
+        if (prefs.hidden || prefs.onTheRun) return;
+        const rect = petEl.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height * 0.5);
+        if (pupilL && pupilR) {
+          const angle = Math.atan2(dy, dx);
+          const dist = Math.min(0.5, Math.hypot(dx, dy) / 90);
+          const ox = Math.cos(angle) * dist;
+          const oy = Math.sin(angle) * dist;
+          pupilL.setAttribute('x', (4.5 + ox).toFixed(2));
+          pupilL.setAttribute('y', (7.5 + oy).toFixed(2));
+          pupilR.setAttribute('x', (10.5 + ox).toFixed(2));
+          pupilR.setAttribute('y', (7.5 + oy).toFixed(2));
+        }
+        if (!isDragging && Math.abs(dy) < 120 && Math.abs(dx) > 12) {
+          const side = dx > 0 ? 1 : -1;
+          if (lastSide !== 0 && side !== lastSide) {
+            const now = Date.now();
+            flipTimestamps = flipTimestamps.filter((t) => now - t < 1300);
+            flipTimestamps.push(now);
+            if (flipTimestamps.length >= 6) { flipTimestamps = []; triggerDizzy(); }
+          }
+          lastSide = side;
+        }
+      }, { passive: true });
+
+      petEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target === starBadge) return;
+        closeMenu();
+        if (prefs.onTheRun) { setOnTheRun(false); return; }
+        if (physicsRaf) { cancelAnimationFrame(physicsRaf); physicsRaf = null; }
+        isDragging = true; dragMoved = false;
+        dragStartClientX = e.clientX; dragStartClientY = e.clientY;
+        dragOffsetX = e.clientX - x; dragOffsetY = e.clientY + y;
+        lastPointerSamples = [{ t: performance.now(), x: e.clientX, y: e.clientY }];
+        petEl.style.setProperty('--tilt', '0deg');
+        petEl.setPointerCapture(e.pointerId);
+        petEl.dataset.state = 'drag';
+        clearTimeout(reactionTimer);
+        delete petEl.dataset.reaction;
+      });
+
+      petEl.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        if (Math.hypot(e.clientX - dragStartClientX, e.clientY - dragStartClientY) > 5) dragMoved = true;
+        const nextX = e.clientX - dragOffsetX;
+        if (!reducedMotion()) petEl.style.setProperty('--tilt', `${clamp((x - nextX) * 1.5, -22, 22)}deg`);
+        x = nextX;
+        y = dragOffsetY - e.clientY;
+        applyTransform();
+        const now = performance.now();
+        lastPointerSamples.push({ t: now, x: e.clientX, y: e.clientY });
+        lastPointerSamples = lastPointerSamples.filter((s) => now - s.t < 90);
+      });
+
+      function finishDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        try { petEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (!dragMoved) { petEl.dataset.state = 'idle'; triggerRandomReaction(); return; }
+        petEl.dataset.state = 'idle';
+        const releasedAt = performance.now();
+        lastPointerSamples = lastPointerSamples.filter((s) => releasedAt - s.t < 120);
+        const first = lastPointerSamples[0], last = lastPointerSamples[lastPointerSamples.length - 1];
+        if (first && last && last.t > first.t) {
+          const dt = Math.max(16, last.t - first.t);
+          vx = clamp(((last.x - first.x) / dt) * 16, -28, 28);
+          vy = clamp((-(last.y - first.y) / dt) * 16, -24, 24);
+        } else { vx = 0; vy = 0; }
+        if (Math.hypot(vx, vy) > 10) unlockAchievement('flyer');
+        if (y > 0 || Math.hypot(vx, vy) > 1.5 || y < -12) startPhysics();
+        else { y = 0; applyTransform(); squash(); }
+      }
+
+      petEl.addEventListener('pointerup', finishDrag);
+      petEl.addEventListener('pointercancel', finishDrag);
+
+      petEl.addEventListener('keydown', (e) => {
+        resetIdleTimer();
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (prefs.onTheRun) setOnTheRun(false);
+          else triggerRandomReaction();
+          return;
+        }
+        if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+          e.preventDefault();
+          const rect = petEl.getBoundingClientRect();
+          openMenu(rect.left, rect.top);
+          return;
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (prefs.onTheRun) return;
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          if (e.shiftKey) { vx = dir * 22; vy = 11; unlockAchievement('flyer'); startPhysics(); return; }
+          x = clamp(x + dir * 48, minXPos(), maxXPos());
+          applyTransform();
+          if (!reducedMotion()) {
+            replay(petEl, 'hopping');
+          }
+          if (lastKeyDir && lastKeyDir !== e.key) {
+            const now = Date.now();
+            keyFlipTimestamps = keyFlipTimestamps.filter((t) => now - t < 1400);
+            keyFlipTimestamps.push(now);
+            if (keyFlipTimestamps.length >= 5) { keyFlipTimestamps = []; triggerDizzy(); }
+          }
+          lastKeyDir = e.key;
+        }
+      });
+
+      function renderMenu() {
+        const pct = Math.round(prefs.scale * 100);
+        const av = AVATARS[prefs.avatar] || AVATARS.bit;
+        menuEl.innerHTML = `
+          <div class="pet-menu-header"><span>${av.name}</span><span>${pct}%</span></div>
+          <div class="pet-menu-section-label">Avatar</div>
+          <div class="pet-avatar-grid">
+            ${AVATAR_ORDER.map((id) => `<button type="button" class="pet-avatar-chip ${prefs.avatar === id ? 'is-active' : ''}" data-avatar="${id}">${AVATARS[id].name}</button>`).join('')}
+          </div>
+          <div class="pet-menu-sep"></div>
+          <button type="button" class="pet-menu-item" data-act="achievements"><span>🏆 Achievements</span><span>${prefs.achievements.length}/${ACHIEVEMENTS.length}</span></button>
+          <button type="button" class="pet-menu-item" data-act="run"><span>${prefs.onTheRun ? '👋 Come Back' : '🏃 Go on the Run'}</span></button>
+          <div class="pet-menu-sep"></div>
+          <div class="pet-menu-row">
+            <button type="button" class="pet-menu-chip" data-act="shrink" ${prefs.scale <= 0.45 ? 'disabled' : ''}>−20%</button>
+            <button type="button" class="pet-menu-chip" data-act="reset">Reset</button>
+            <button type="button" class="pet-menu-chip" data-act="grow" ${prefs.scale >= 2.35 ? 'disabled' : ''}>+20%</button>
+          </div>
+          <div class="pet-menu-sep"></div>
+          <div class="pet-color-section">
+            <div class="pet-color-swatches">
+              <button type="button" class="pet-swatch ${prefs.colorMode === 'theme' ? 'is-active' : ''}" data-color="theme">Theme</button>
+              <button type="button" class="pet-swatch ${prefs.colorMode === 'blue' ? 'is-active' : ''}" data-color="blue"><span class="pet-swatch-dot" style="background:${COLORS.blue}"></span>Blue</button>
+              <button type="button" class="pet-swatch ${prefs.colorMode === 'green' ? 'is-active' : ''}" data-color="green"><span class="pet-swatch-dot" style="background:${COLORS.green}"></span>Green</button>
+            </div>
+            <div class="pet-custom-color">
+              <input type="color" class="pet-color-native" value="${prefs.customColor}" aria-label="Pick custom pet color" />
+              <input type="text" class="pet-color-hex" value="${prefs.customColor}" maxlength="7" aria-label="Hex color code" />
+              <button type="button" class="pet-color-apply">Apply</button>
+            </div>
+          </div>
+          <div class="pet-menu-sep"></div>
+          <button type="button" class="pet-menu-item" data-act="hide"><span>👁️ Hide Pet</span></button>
+        `;
+
+        const nativePicker = menuEl.querySelector('.pet-color-native');
+        const hexInput = menuEl.querySelector('.pet-color-hex');
+        nativePicker.addEventListener('input', () => { hexInput.value = nativePicker.value.toUpperCase(); });
+        hexInput.addEventListener('input', () => { if (/^#[0-9a-fA-F]{6}$/.test(hexInput.value.trim())) nativePicker.value = hexInput.value.trim(); });
+
+        menuEl.querySelectorAll('[data-avatar]').forEach((btn) => {
+          btn.addEventListener('click', () => { setAvatar(btn.dataset.avatar); unlockAchievement('customizer'); renderMenu(); });
+        });
+
+        menuEl.querySelectorAll('[data-act]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.act;
+            if (act === 'achievements') openAchievementsModal();
+            else if (act === 'run') { setOnTheRun(!prefs.onTheRun); closeMenu(); }
+            else if (act === 'grow') { prefs.scale = clamp(Math.round((prefs.scale + 0.2) * 10) / 10, 0.4, 2.4); unlockAchievement('customizer'); saveState(); applyTransform(); renderMenu(); }
+            else if (act === 'shrink') { prefs.scale = clamp(Math.round((prefs.scale - 0.2) * 10) / 10, 0.4, 2.4); unlockAchievement('customizer'); saveState(); applyTransform(); renderMenu(); }
+            else if (act === 'reset') { prefs.scale = 1; saveState(); applyTransform(); renderMenu(); }
+            else if (act === 'hide') { prefs.hidden = true; saveState(); syncVisibility(); closeMenu(); }
+          });
+        });
+
+        menuEl.querySelectorAll('[data-color]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            prefs.colorMode = btn.dataset.color;
+            if (prefs.colorMode !== 'theme') unlockAchievement('customizer');
+            saveState(); applyColor(); renderMenu();
+          });
+        });
+
+        menuEl.querySelector('.pet-color-apply').addEventListener('click', () => {
+          const hex = hexInput.value.trim();
+          if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+            prefs.customColor = hex.toUpperCase();
+            prefs.colorMode = 'custom';
+            unlockAchievement('customizer');
+            saveState(); applyColor(); renderMenu();
+          }
+        });
+      }
+
+      function openMenu(clientX, clientY) {
+        renderMenu();
+        menuEl.hidden = false;
+        const rect = menuEl.getBoundingClientRect();
+        menuEl.style.left = `${Math.round(clamp(clientX, 12, Math.max(12, window.innerWidth - rect.width - 12)))}px`;
+        menuEl.style.top = `${Math.round(clamp(clientY - rect.height - 8, 12, Math.max(12, window.innerHeight - rect.height - 12)))}px`;
+      }
+
+      function closeMenu() { menuEl.hidden = true; }
+      petEl.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); openMenu(e.clientX, e.clientY); });
+      document.addEventListener('click', (e) => { const path = e.composedPath(); // still correct after the menu redraws itself
+        if (!menuEl.hidden && !path.includes(menuEl) && !path.includes(petEl)) closeMenu(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenu(); closeAchievementsModal(); } });
+
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) themeBtn.addEventListener('click', () => triggerReaction('cool', 1800));
+
+      window.addEventListener('resize', applyTransform, { passive: true });
+      applyColor(); applyTransform(); syncVisibility();
+      scheduleWalk();
+      if (prefs.onTheRun && !prefs.hidden) schedulePeek();
+      else resetIdleTimer();
+
+      /* ======= 3. GALLERY UI ======= */
+      const grid = document.getElementById('avatar-grid');
+      const cards = [];
+      const galleryPets = [];
+
+      function syncSelectedCards(activeId) {
+        cards.forEach(({ id, card, btn }) => {
+          const active = id === activeId;
+          card.classList.toggle('is-selected', active);
+          btn.textContent = active ? '✓ Active Pet' : 'Use This Pet';
+        });
+      }
+
+      avatarListeners.push(syncSelectedCards);
+
+      AVATAR_ORDER.forEach((id) => {
+        const av = AVATARS[id];
+        const card = document.createElement('article');
+        card.className = 'avatar-card';
+        card.innerHTML = `
+          <div class="preview-stage">
+            <div class="pet-entity" data-state="idle" tabindex="0" role="button" aria-label="Preview ${av.fullName}">
+              <div class="pet-hop-wrap">${renderAvatarSvg(id)}</div>
+            </div>
+          </div>
+          <div class="avatar-meta">
+            <h2 class="avatar-name">${av.fullName}</h2>
+            <span class="card-type">${av.badge}</span>
+          </div>
+          <p class="avatar-desc">${av.desc}</p>
+          <button type="button" class="use-pet-btn">Use This Pet</button>
+        `;
+        grid.appendChild(card);
+
+        const gPet = card.querySelector('.pet-entity');
+        const useBtn = card.querySelector('.use-pet-btn');
+        galleryPets.push(gPet);
+        cards.push({ id, card, btn: useBtn });
+
+        let galleryTimer = null;
+        gPet.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gPet.click(); }
+        });
+        gPet.addEventListener('click', () => {
+          replay(gPet, 'hopping');
+          const pick = REACTIONS[Math.floor(Math.random() * REACTIONS.length)];
+          gPet.dataset.state = 'reacting';
+          gPet.dataset.reaction = pick;
+          clearTimeout(galleryTimer);
+          // return to whatever the toolbar has selected
+          galleryTimer = setTimeout(() => showMode(gPet, document.querySelector('#state-controls .is-active').dataset.mode), 2400);
+        });
+
+        useBtn.addEventListener('click', () => {
+          setAvatar(id);
+          unlockAchievement('customizer');
+          triggerReaction('heart', 1800);
+        });
+      });
+
+      syncSelectedCards(prefs.avatar);
+
+      function showMode(p, mode) {
+        if (mode === 'idle' || mode === 'sleep' || mode === 'dizzy') {
+          delete p.dataset.reaction;
+          p.dataset.state = mode;
+        } else {
+          p.dataset.state = 'reacting';
+          p.dataset.reaction = mode;
+        }
+      }
+
+      const stateBtns = document.querySelectorAll('#state-controls .ctrl-btn');
+      stateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          stateBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          galleryPets.forEach((p) => showMode(p, mode));
+        });
+      });
+
+      const colorBtns = document.querySelectorAll('#color-controls .ctrl-btn');
+      const customPicker = document.getElementById('custom-color-picker');
+
+      function applyGalleryColor(color) {
+        galleryPets.forEach((p) => p.style.setProperty('--pet-color', color));
+      }
+
+      colorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          colorBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyGalleryColor(btn.dataset.color);
+        });
+      });
+
+      customPicker.addEventListener('input', () => {
+        colorBtns.forEach((b) => b.classList.remove('is-active'));
+        applyGalleryColor(customPicker.value);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        galleryPets.forEach((p) => {
+          const rect = p.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height * 0.5);
+          const angle = Math.atan2(dy, dx);
+          const dist = Math.min(0.5, Math.hypot(dx, dy) / 140);
+          const ox = Math.cos(angle) * dist;
+          const oy = Math.sin(angle) * dist;
+          const pL = p.querySelector('.pet-pupil-left');
+          const pR = p.querySelector('.pet-pupil-right');
+          if (pL && pR) {
+            pL.setAttribute('x', (4.5 + ox).toFixed(2));
+            pL.setAttribute('y', (7.5 + oy).toFixed(2));
+            pR.setAttribute('x', (10.5 + ox).toFixed(2));
+            pR.setAttribute('y', (7.5 + oy).toFixed(2));
+          }
+        });
+      }, { passive: true });
+
+      window.PortfolioPet = { AVATARS, AVATAR_ORDER, renderAvatarSvg, setAvatar, STORAGE_KEY };
+    })();
+  </script>
+</body>
+</html>
